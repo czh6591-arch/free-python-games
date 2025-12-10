@@ -1,49 +1,37 @@
-[build-system]
-requires = ["setuptools"]
-build-backend = "setuptools.build_meta"
-
 [project]
-name = "freegames"
-description = "Free Python Games"
-authors = [
-    {"name" = "Grant Jenks", "email" = "contact@grantjenks.com"},
-]
+name = "free-python-games"
+version = "2.5.2"
+description = "Free Python Games: A Collection of Python Games Made with Pygame and Turtle"
 readme = "README.rst"
-requires-python = ">=3.7"
-keywords = ["free", "games"]
-license = {"text" = "Apache 2.0"}
-classifiers = [
-    "Development Status :: 5 - Production/Stable",
-    "Intended Audience :: Education",
-    "Intended Audience :: End Users/Desktop",
-    "License :: OSI Approved :: Apache Software License",
-    "Natural Language :: English",
-    "Programming Language :: Python",
-    "Programming Language :: Python :: 3",
-    "Topic :: Games/Entertainment",
-    "Topic :: Games/Entertainment :: Arcade",
-    "Topic :: Games/Entertainment :: Board Games",
-    "Topic :: Games/Entertainment :: Puzzle Games",
-    "Topic :: Games/Entertainment :: Side-Scrolling/Arcade Games",
-    "Topic :: Games/Entertainment :: Simulation",
-    "Topic :: Games/Entertainment :: Turn Based Strategy",
+authors = [
+  { name = "Grant Jenks", email = "contact@grantjenks.com" },
 ]
-dynamic = ["version"]
+license = { text = "Apache Software License 2.0" }
+classifiers = [
+  'Development Status :: 5 - Production/Stable',
+  'Intended Audience :: Developers',
+  'License :: OSI Approved :: Apache Software License',
+  'Natural Language :: English',
+  'Programming Language :: Python',
+  'Programming Language :: Python :: 3',
+  'Programming Language :: Python :: 3.6',
+  'Programming Language :: Python :: 3.7',
+  'Programming Language :: Python :: 3.8',
+  'Programming Language :: Python :: 3.9',
+  'Programming Language :: Python :: 3.10',
+  'Topic :: Games/Entertainment',
+]
+dependencies = []
+requires-python = ">=3.10"
 
 [project.scripts]
 freegames = "freegames.__main__:main"
 
-[project.urls]
-Documentation = "https://grantjenks.com/docs/freegames/"
-Funding = "https://gum.co/freegames"
-Source = "https://github.com/grantjenks/free-python-games"
-Tracker = "https://github.com/grantjenks/django-codemirror6/issues"
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
 
-[tool.setuptools.dynamic]
-version = {attr = "freegames.__version__"}
-
-[tool.setuptools.package-data]
-freegames = ["*.gif"]
-
-[tool.setuptools.packages.find]
-where = ["src"]
+[tool.uv]
+python-version = "3.10"
+[tool.uv.scripts]
+cannon = "python start_game.py"
