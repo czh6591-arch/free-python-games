@@ -37,7 +37,7 @@ tiles = [
     0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0,
     0, 1, 0, 0, 1, 0, 1, 1, 1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0,
     0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0,
-    0, 0, 0, 0, 1, 0, 1, 1, 1, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0,
+    1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0,
     0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0,
     0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0,
     0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0,
@@ -175,14 +175,21 @@ def wrap_around(point):
     return new_point
 
 
+def get_opposite(course):
+    """Return the opposite direction of given course."""
+    return vector(-course.x, -course.y)
+
+
 def get_best_move_away(point, course):
-    """Get best move away from pacman."""
+    """Get best move away from pacman, avoiding oscillation."""
     options = [
         vector(10, 0),
         vector(-10, 0),
         vector(0, 10),
         vector(0, -10),
     ]
+    
+    opposite = get_opposite(course)
     
     valid_options = []
     for opt in options:
@@ -192,17 +199,36 @@ def get_best_move_away(point, course):
     if not valid_options:
         return course
     
-    worst_distance = -float('inf')
-    best_move = valid_options[0]
+    if len(valid_options) == 1:
+        return valid_options[0]
     
-    for opt in valid_options:
+    non_opposite_options = [opt for opt in valid_options if not (opt.x == opposite.x and opt.y == opposite.y)]
+    
+    if non_opposite_options:
+        candidates = non_opposite_options
+    else:
+        candidates = valid_options
+    
+    max_distance = -float('inf')
+    best_moves = []
+    
+    for opt in candidates:
         new_pos = point + opt
         distance = abs(new_pos - pacman)
-        if distance > worst_distance:
-            worst_distance = distance
-            best_move = opt
+        if distance > max_distance:
+            max_distance = distance
+            best_moves = [opt]
+        elif distance == max_distance:
+            best_moves.append(opt)
     
-    return best_move
+    if len(best_moves) == 1:
+        return best_moves[0]
+    
+    same_direction = [opt for opt in best_moves if opt.x == course.x and opt.y == course.y]
+    if same_direction:
+        return same_direction[0]
+    
+    return choice(best_moves)
 
 
 def move():
